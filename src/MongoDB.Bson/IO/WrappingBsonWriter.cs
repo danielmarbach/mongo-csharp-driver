@@ -162,7 +162,7 @@ namespace MongoDB.Bson.IO
         }
 
         /// <inheritdoc />
-        public virtual void WriteBytes(byte[] bytes)
+        public virtual void WriteBytes(ReadOnlySpan<byte> bytes)
         {
             ThrowIfDisposed();
             _wrapped.WriteBytes(bytes);

@@ -261,7 +261,7 @@ namespace MongoDB.Bson.IO
         /// <param name="buffer">The buffer.</param>
         /// <param name="offset">The offset.</param>
         /// <param name="count">The count.</param>
-        public static void WriteBytes(this BsonStream stream, byte[] buffer, int offset, int count)
+        public static void WriteBytes(this BsonStream stream, ReadOnlySpan<byte> buffer, int offset, int count)
         {
             if (stream == null)
             {
@@ -286,7 +286,7 @@ namespace MongoDB.Bson.IO
             }
             else
             {
-                stream.Write(buffer, offset, count);
+                stream.Write(buffer.Slice(offset, count));
             }
         }
 

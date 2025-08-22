@@ -172,7 +172,7 @@ namespace MongoDB.Bson.IO
         /// Writes BSON binary data to the writer.
         /// </summary>
         /// <param name="bytes">The bytes.</param>
-        public override void WriteBytes(byte[] bytes)
+        public override void WriteBytes(ReadOnlySpan<byte> bytes)
         {
             WriteBinaryData(new BsonBinaryData(bytes, BsonBinarySubType.Binary));
         }

@@ -201,7 +201,7 @@ namespace MongoDB.Bson.Serialization.Serializers
                 case BsonType.Binary:
                     var bytesMemory = Unsafe.As<Memory<TItem>, Memory<byte>>(ref memory);
                     var bytes = MemoryMarshal.AsBytes(bytesMemory.Span);
-                    context.Writer.WriteBytes(bytes.ToArray());
+                    context.Writer.WriteBytes(bytes);
                     break;
                 default:
                     throw new NotSupportedException(nameof(Representation));

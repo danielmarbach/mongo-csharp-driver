@@ -15,6 +15,7 @@
 
 using System;
 using System.Globalization;
+using System.Runtime.InteropServices;
 
 namespace MongoDB.Bson.Serialization.Serializers
 {
@@ -165,7 +166,8 @@ namespace MongoDB.Bson.Serialization.Serializers
             switch (_representation)
             {
                 case BsonType.Binary:
-                    bsonWriter.WriteBytes(new byte[] { (byte)value });
+                    var valueAsByte = (byte)value;
+                    bsonWriter.WriteBytes(MemoryMarshal.CreateReadOnlySpan(ref valueAsByte, 1));
                     break;
 
                 case BsonType.Int32:

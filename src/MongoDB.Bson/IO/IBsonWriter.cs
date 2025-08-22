@@ -99,7 +99,7 @@ namespace MongoDB.Bson.IO
         /// Writes BSON binary data to the writer.
         /// </summary>
         /// <param name="bytes">The bytes.</param>
-        void WriteBytes(byte[] bytes);
+        void WriteBytes(ReadOnlySpan<byte> bytes);
 
         /// <summary>
         /// Writes a BSON DateTime to the writer.

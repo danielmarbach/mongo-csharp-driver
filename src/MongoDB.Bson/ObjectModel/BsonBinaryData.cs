@@ -25,7 +25,7 @@ namespace MongoDB.Bson
     public class BsonBinaryData : BsonValue, IComparable<BsonBinaryData>, IEquatable<BsonBinaryData>
     {
         // private fields
-        private readonly byte[] _bytes;
+        private readonly ReadOnlyMemory<byte> _bytes;
         private readonly BsonBinarySubType _subType;
 
         // constructors
@@ -33,7 +33,7 @@ namespace MongoDB.Bson
         /// Initializes a new instance of the BsonBinaryData class.
         /// </summary>
         /// <param name="bytes">The binary data.</param>
-        public BsonBinaryData(byte[] bytes)
+        public BsonBinaryData(ReadOnlyMemory<byte> bytes)
             : this(bytes, BsonBinarySubType.Binary)
         {
         }
@@ -43,7 +43,7 @@ namespace MongoDB.Bson
         /// </summary>
         /// <param name="bytes">The binary data.</param>
         /// <param name="subType">The binary data subtype.</param>
-        public BsonBinaryData(byte[] bytes, BsonBinarySubType subType)
+        public BsonBinaryData(ReadOnlyMemory<byte> bytes, BsonBinarySubType subType)
         {
             if (bytes == null)
             {
@@ -87,7 +87,7 @@ namespace MongoDB.Bson
         /// <summary>
         /// Gets the binary data.
         /// </summary>
-        public byte[] Bytes
+        public ReadOnlyMemory<byte> Bytes
         {
             get { return _bytes; }
         }
